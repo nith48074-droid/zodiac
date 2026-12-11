@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PalmVision AI — រាសីឆ្នាំទាំង១២</title>
+<meta name="claude:search" content="A bilingual Khmer and English page showing fortune readings for the 12 Khmer zodiac years. Pick an animal year or enter a birth year to see love, work, money and health ratings. Styled like a horoscope or zodiac sign app, a sample demo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#e3ecff;--card:#fff;--ink:#1b2a4a;--navy:#1f3a6e;--pink:#ff6b8a;--mut:#5b6a8a;--bar:#d5def5;--hd:#1f3a6e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a33;--card:#172647;--ink:#e8eefc;--navy:#9fc0ff;--mut:#9fb0d3;--bar:#2a3b63;--hd:#14234a}}
+:root[data-theme="dark"]{--bg:#0e1a33;--card:#172647;--ink:#e8eefc;--navy:#9fc0ff;--mut:#9fb0d3;--bar:#2a3b63;--hd:#14234a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Khmer",system-ui,sans-serif;line-height:1.6}
+header{background:var(--hd);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:20px}.logo b{color:var(--pink)}
+.lang{display:flex;border:1.5px solid #ffffff55;border-radius:99px;overflow:hidden}
+.lang button{background:none;border:0;color:#fff;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
+.lang button.on{background:#fff;color:#1f3a6e;font-weight:700}
+main{max-width:920px;margin:0 auto;padding:24px 16px 40px}
+h1{color:var(--navy);margin:0 0 4px;font-size:30px}
+.sub{color:var(--mut);margin:0 0 18px}
+.find{background:var(--card);border-radius:16px;padding:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.find label{font-weight:600}
+.find input{padding:9px 12px;border:1.5px solid var(--bar);border-radius:10px;font:inherit;width:130px;background:var(--bg);color:var(--ink)}
+.btn{background:var(--pink);color:#fff;border:0;border-radius:99px;padding:9px 20px;font:inherit;font-weight:700;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.sign{background:var(--card);border:2px solid transparent;border-radius:16px;padding:14px 8px;text-align:center;cursor:pointer;font:inherit;color:var(--ink)}
+.sign:hover{border-color:var(--bar)}.sign.on{border-color:var(--pink)}
+.sign .e{font-size:34px;display:block}.sign .n{font-weight:700;color:var(--navy)}.sign .s{font-size:13px;color:var(--mut)}
+.detail{background:var(--card);border-radius:20px;padding:22px;margin-top:20px}
+.detail h2{margin:0;color:var(--navy);font-size:26px}
+.detail p{margin:8px 0 16px}
+.row{display:grid;grid-template-columns:110px 1fr 40px;gap:10px;align-items:center;margin:8px 0}
+.bar{height:10px;background:var(--bar);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pink);border-radius:99px}
+.lucky{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.chip{background:var(--bg);border-radius:99px;padding:5px 14px;font-size:14px}
+.note{color:var(--mut);font-size:13px;margin-top:22px;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="logo">✋ PalmVision <b>AI</b></div>
+<div class="lang"><button id="bkm" class="on">ខ្មែរ</button><button id="ben">EN</button></div></header>
+<main>
+<h1 id="t">រាសីឆ្នាំទាំង១២</h1>
+<p class="sub" id="st"></p>
+<div class="find"><label id="fl"></label><input id="yr" type="number" min="1900" max="2100" placeholder="1999"><button class="btn" id="fb"></button><span id="fr"></span></div>
+<div class="grid" id="grid"></div>
+<div class="detail" id="detail"></div>
+<p class="note" id="nt"></p>
+</main>
+<script>
+const Z=[
+["ជូត","Rat","🐭","ឆ្លាតវៃ និងរហ័សរហួន ឱកាសថ្មីកំពុងមកដល់។","Clever and quick. New chances are coming.",[4,3,4,3],"៣ · ៨","3 · 8"],
+["ឆ្លូវ","Ox","🐮","ខំប្រឹងបន្តិចម្តងៗ លទ្ធផលនឹងមកដល់ជាក់ជាពុំខាន។","Work step by step. Results will come.",[3,4,3,5],"១ · ៤","1 · 4"],
+["ខាល","Tiger","🐯","ក្លាហាន និងមានឥទ្ធិពល ប៉ុន្តែកុំប្រញាប់ពេក។","Brave and strong, but do not rush.",[4,4,3,4],"១ · ៣","1 · 3"],
+["ថោះ","Rabbit","🐰","ស្ងប់ស្ងាត់ និងសុភាព មិត្តភក្តិនឹងជួយអ្នក។","Calm and gentle. Friends will help you.",[5,3,3,4],"៣ · ៦","3 · 6"],
+["រោង","Dragon","🐲","មានអំណាច និងសំណាងល្អ ពេលនេះគឺជាពេលចាប់ផ្តើម។","Powerful and lucky. Now is a time to start.",[3,5,5,3],"១ · ៧","1 · 7"],
+["ម្សាញ់","Snake","🐍","គិតបានស៊ីជម្រៅ ជឿជាក់លើវិចារណញាណរបស់អ្នក។","A deep thinker. Trust your instinct.",[3,4,4,3],"២ · ៨","2 · 8"],
+["មមី","Horse","🐴","សកម្ម និងសេរី ការធ្វើដំណើរនាំមកនូវសំណាង។","Active and free. Travel brings luck.",[4,4,3,4],"២ · ៧","2 · 7"],
+["មមែ","Goat","🐐","ស្រទន់ និងមានសិល្បៈ គ្រួសារនាំមកនូវសុភមង្គល។","Gentle and creative. Family brings joy.",[5,3,3,4],"៣ · ៩","3 · 9"],
+["វក","Monkey","🐵","រហ័សរហួន និងរួសរាយ គំនិតថ្មីនាំឱ្យមានប្រាក់ចំណូល។","Playful and smart. New ideas bring money.",[3,4,5,3],"១ · ៨","1 · 8"],
+["រកា","Rooster","🐓","ឧស្សាហ៍ និងមានវិន័យ ការងារនឹងមានការកត់សម្គាល់។","Hard-working and neat. Your work gets noticed.",[3,5,4,4],"៥ · ៧","5 · 7"],
+["ច","Dog","🐶","ស្មោះត្រង់ និងអាចទុកចិត្តបាន មានមនុស្សស្រលាញ់អ្នក។","Loyal and honest. People care for you.",[5,4,3,4],"៣ · ៤","3 · 4"],
+["កុរ","Pig","🐷","សប្បុរស និងសប្បាយរីករាយ ប្រាក់កាក់មានស្ថេរភាព។","Generous and cheerful. Money is steady.",[4,3,5,4],"២ · ៥","2 · 5")];
+const T={km:{t:"រាសីឆ្នាំទាំង១២",st:"ជ្រើសរើសឆ្នាំកំណើតរបស់អ្នកដើម្បីមើលរាសី។",fl:"ឆ្នាំកំណើត (គ.ស.)៖",fb:"រកឆ្នាំរបស់ខ្ញុំ",cat:["សេចក្តីស្រឡាញ់","ការងារ","ប្រាក់កាក់","សុខភាព"],lk:"លេខសំណាង",res:y=>"ឆ្នាំរបស់អ្នក៖ ",nt:"គំរូសាកល្បង សម្រាប់ការកម្សាន្តប៉ុណ្ណោះ មិនមែនជាការទស្សន៍ទាយពិតទេ។ ឆ្នាំសត្វអាចខុសបន្តិចសម្រាប់អ្នកកើតមុនបុណ្យចូលឆ្នាំខ្មែរ។"},
+en:{t:"Fortune of All 12 Zodiac Years",st:"Choose your birth year to see your fortune.",fl:"Birth year:",fb:"Find my year",cat:["Love","Work","Money","Health"],lk:"Lucky numbers",res:y=>"Your year: ",nt:"Sample demo for fun only, not a real prediction. People born before Khmer New Year may be in the previous animal year."}};
+let L="km",cur=0;
+const $=id=>document.getElementById(id);
+function render(){
+ const t=T[L];$("t").textContent=t.t;$("st").textContent=t.st;$("fl").textContent=t.fl;$("fb").textContent=t.fb;$("nt").textContent=t.nt;
+ document.documentElement.lang=L;$("bkm").className=L=="km"?"on":"";$("ben").className=L=="en"?"on":"";
+ $("grid").innerHTML=Z.map((z,i)=>`<button class="sign ${i==cur?"on":""}" data-i="${i}"><span class="e">${z[2]}</span><span class="n">${L=="km"?z[0]:z[1]}</span><span class="s">${L=="km"?z[1]:z[0]}</span></button>`).join("");
+ const z=Z[cur];
+ $("detail").innerHTML=`<h2>${z[2]} ${L=="km"?"ឆ្នាំ"+z[0]:"Year of the "+z[1]}</h2><p>${L=="km"?z[3]:z[4]}</p>`+
+  z[5].map((v,k)=>`<div class="row"><span>${t.cat[k]}</span><div class="bar"><i style="width:${v*20}%"></i></div><b>${v}/5</b></div>`).join("")+
+  `<div class="lucky"><span class="chip">${t.lk}: ${L=="km"?z[6]:z[7]}</span></div>`;
+}
+$("grid").onclick=e=>{const b=e.target.closest(".sign");if(b){cur=+b.dataset.i;$("fr").textContent="";render();}};
+$("bkm").onclick=()=>{L="km";render()};$("ben").onclick=()=>{L="en";render()};
+$("fb").onclick=()=>{const y=parseInt($("yr").value,10);if(!y)return;cur=(((y-4)%12)+12)%12;render();$("fr").textContent=T[L].res()+(L=="km"?Z[cur][0]:Z[cur][1]);};
+render();
+</script>
+</body>
+</html>
